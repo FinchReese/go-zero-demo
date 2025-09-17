@@ -1,0 +1,17 @@
+syntax = "v1"
+
+type (
+	UserInfoReq {
+		UserId int64 `json:"userId"`
+	}
+	UserInfoResp {
+		UserId int64  `json:"userId"`
+		Name   string `json:"name"`
+	}
+)
+
+service user {
+	@handler userInfo
+	post /user/info (UserInfoReq) returns (UserInfoResp)
+}
+
