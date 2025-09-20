@@ -1,3 +1,5 @@
 Name: user
 Host: 0.0.0.0
 Port: 8899
+DB:
+  DataSource: root:Test_1234@tcp(127.0.0.1:3306)/go-zero-demo?charset=utf8mb4&parseTime=True&loc=Local
