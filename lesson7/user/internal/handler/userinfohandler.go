@@ -3,10 +3,11 @@ package handler
 import (
 	"net/http"
 
+	"go-zero-demo/lesson7/user/internal/logic"
+	"go-zero-demo/lesson7/user/internal/svc"
+	"go-zero-demo/lesson7/user/internal/types"
+
 	"github.com/zeromicro/go-zero/rest/httpx"
-	"go-zero-demo/user/internal/logic"
-	"go-zero-demo/user/internal/svc"
-	"go-zero-demo/user/internal/types"
 )
 
 func userInfoHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {

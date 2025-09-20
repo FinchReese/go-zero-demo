@@ -11,27 +11,27 @@
  Target Server Version : 80403 (8.4.3)
  File Encoding         : 65001
 
- Date: 17/09/2025 10:42:11
+ Date: 20/09/2025 12:35:08
 */
 
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 
 -- ----------------------------
--- Table structure for userinfo
+-- Table structure for user
 -- ----------------------------
-DROP TABLE IF EXISTS `userinfo`;
-CREATE TABLE `userinfo`  (
-  `id` int NOT NULL,
-  `userId` int NOT NULL,
-  `name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_ci NOT NULL,
+DROP TABLE IF EXISTS `user`;
+CREATE TABLE `user`  (
+  `id` bigint NOT NULL,
+  `nickname` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_ci NOT NULL,
+  `mobile` char(11) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_ci NOT NULL,
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_as_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
--- Records of userinfo
+-- Records of user
 -- ----------------------------
-INSERT INTO `userinfo` VALUES (1, 1, '张三');
-INSERT INTO `userinfo` VALUES (2, 2, '李四');
+INSERT INTO `user` VALUES (1, 'Tom', '12345679801');
+INSERT INTO `user` VALUES (2, 'Jane', '01123456798');
 
 SET FOREIGN_KEY_CHECKS = 1;

@@ -50,5 +50,5 @@ goctl model mysql datasource -url="${username}:${passwd}@tcp(${host}:${port})/${
 
 goctl model mysql ddl 指令用于从 sql 文件生成 model 代码。
 ~~~shell
-goctl model mysql ddl --src user.sql --dir .
+goctl model mysql ddl --src user.sql --dir ..
 ~~~

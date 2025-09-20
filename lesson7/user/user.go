@@ -4,9 +4,9 @@ import (
 	"flag"
 	"fmt"
 
-	"go-zero-demo/user/internal/config"
-	"go-zero-demo/user/internal/handler"
-	"go-zero-demo/user/internal/svc"
+	"go-zero-demo/lesson7/user/internal/config"
+	"go-zero-demo/lesson7/user/internal/handler"
+	"go-zero-demo/lesson7/user/internal/svc"
 
 	"github.com/zeromicro/go-zero/core/conf"
 	"github.com/zeromicro/go-zero/rest"

@@ -4,9 +4,9 @@ import (
 	"context"
 	"errors"
 
-	"go-zero-demo/user/internal/svc"
-	"go-zero-demo/user/internal/types"
-	"go-zero-demo/user/model"
+	"go-zero-demo/lesson7/user/internal/svc"
+	"go-zero-demo/lesson7/user/internal/types"
+	"go-zero-demo/lesson7/user/model"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -26,7 +26,7 @@ func NewUserInfoLogic(ctx context.Context, svcCtx *svc.ServiceContext) *UserInfo
 }
 
 func (l *UserInfoLogic) UserInfo(req *types.UserInfoReq) (resp *types.UserInfoResp, err error) {
-	userInfo, sqlErr := l.svcCtx.UserInfo.FindOne(l.ctx, req.UserId)
+	userInfo, sqlErr := l.svcCtx.UserModel.FindOne(l.ctx, req.UserId)
 	if sqlErr != nil || userInfo == nil {
 		if sqlErr == model.ErrNotFound {
 			return nil, errors.New("Not Found")
@@ -35,6 +35,6 @@ func (l *UserInfoLogic) UserInfo(req *types.UserInfoReq) (resp *types.UserInfoRe
 	}
 	resp = &types.UserInfoResp{}
 	resp.UserId = req.UserId
-	resp.Name = userInfo.Name
+	resp.Name = userInfo.Nickname
 	return resp, nil
 }
