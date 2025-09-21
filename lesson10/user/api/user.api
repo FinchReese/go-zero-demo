@@ -1,0 +1,50 @@
+syntax = "v1"
+
+type (
+	CreateUserReq {
+		Mobile   string `json:"mobile"`
+		Nickname string `json:"nickname"`
+	}
+	CreateUserResp {
+		flag bool `json:"flag"`
+	}
+)
+
+type (
+	UserInfoReq {
+		UserId int64 `json:"userId"`
+	}
+	UserInfoResp {
+		Mobile   string `json:"mobile"`
+		Nickname string `json:"nickname"`
+	}
+)
+
+type (
+	UpdateUserReq {
+		UserId   int64  `json:"userId"`
+		Nickname string `json:"nickname"`
+	}
+	UpdateUserResp {
+		flag bool `json:"flag"`
+	}
+)
+
+@server (
+	group:  user
+	prefix: /userapi/v1
+)
+service user {
+	@doc "创建用户"
+	@handler createUser
+	post /user/create (CreateUserReq) returns (CreateUserResp)
+
+	@doc "获取用户信息"
+	@handler userInfo
+	get /user/info (UserInfoReq) returns (UserInfoResp)
+
+	@doc "更新用户信息"
+	@handler updateUser
+	post /user/update (UpdateUserReq) returns (UpdateUserResp)
+}
+
