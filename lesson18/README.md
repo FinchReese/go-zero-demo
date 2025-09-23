@@ -49,3 +49,31 @@ func NewServiceContext(c config.Config) *ServiceContext {
 
 5、logic层通过依赖结构体的rpc客户端调用rpc服务接口
 参考lesson18\user-api\internal\logic\userInfoLogic.go的UserInfo方法
+
+# api层调用rpc服务接口（直连方式服务发现）
+1、rpc层的配置文件不需要配置etcd相关参数，就会使用直连方式做服务发现
+lesson18\user-rpc\etc\user.yaml
+~~~yaml
+Name: user.rpc
+ListenOn: 0.0.0.0:8087
+Mode: dev
+# Etcd:
+#   Hosts:
+#   - 127.0.0.1:2379
+#   Key: user.rpc
+~~~
+2、api层配置文件直接配置rpc服务的地址
+在lesson18\user-api\etc\user.yaml配置Endpoints参数，即rpc服务的地址
+~~~yaml
+Name: user
+Host: 0.0.0.0
+Port: 8889
+UserRpcConf:
+  # Etcd:
+  #   Hosts:
+  #   - 127.0.0.1:2379
+  #   Key: user.rpc
+  Endpoints:
+  - 127.0.0.1:8087
+~~~
+3、其他步骤和使用etcd做服务发现的相同

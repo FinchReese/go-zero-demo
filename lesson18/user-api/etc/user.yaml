@@ -2,8 +2,10 @@ Name: user
 Host: 0.0.0.0
 Port: 8889
 UserRpcConf:
-  Etcd:
-    Hosts:
-    - 127.0.0.1:2379
-    Key: user.rpc
+  # Etcd:
+  #   Hosts:
+  #   - 127.0.0.1:2379
+  #   Key: user.rpc
+  Endpoints:
+  - 127.0.0.1:8087
 
