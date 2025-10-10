@@ -50,5 +50,17 @@ goctl model mysql datasource -url="${username}:${passwd}@tcp(${host}:${port})/${
 
 goctl model mysql ddl 指令用于从 sql 文件生成 model 代码。
 ~~~shell
-goctl model mysql ddl --src user.sql --dir ..
+goctl model mysql ddl --src user.sql --dir .. -cache=true --style=go_zero
 ~~~
+
+# api层使用model层功能
+参考lesson7
+
+# 数据库使用事务
+参考lesson10
+
+# 创建RPC服务
+参考lesson17
+
+# api层调用rpc层服务
+参考 lesson18
