@@ -9,16 +9,16 @@ import (
 	"go-zero-demo/lesson18/user-api/internal/types"
 )
 
-func userInfoHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
+func getUserNameHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		var req types.UserInfoReq
+		var req types.GetUserNameReq
 		if err := httpx.Parse(r, &req); err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 			return
 		}
 
-		l := logic.NewUserInfoLogic(r.Context(), svcCtx)
-		resp, err := l.UserInfo(&req)
+		l := logic.NewGetUserNameLogic(r.Context(), svcCtx)
+		resp, err := l.GetUserName(&req)
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 		} else {

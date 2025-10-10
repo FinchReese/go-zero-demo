@@ -16,6 +16,11 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 		[]rest.Route{
 			{
 				Method:  http.MethodPost,
+				Path:    "/user/getUserName",
+				Handler: getUserNameHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodPost,
 				Path:    "/user/info",
 				Handler: userInfoHandler(serverCtx),
 			},

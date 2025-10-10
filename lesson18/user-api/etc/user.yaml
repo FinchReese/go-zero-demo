@@ -1,6 +1,13 @@
 Name: user
 Host: 0.0.0.0
 Port: 8889
+
+#监控
+Prometheus:
+  Host: 0.0.0.0
+  Port: 4008
+  Path: /metrics
+
 UserRpcConf:
   # Etcd:
   #   Hosts:

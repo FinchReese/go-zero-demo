@@ -8,10 +8,20 @@ type (
 		UserId int64  `json:"userId"`
 		Name   string `json:"name"`
 	}
+	GetUserNameReq {
+		UserId int64 `json:"userId"`
+	}
+	GetUserNameResp {
+		UserId int64  `json:"userId"`
+		Name   string `json:"name"`
+	}
 )
 
 service user {
 	@handler userInfo
 	post /user/info (UserInfoReq) returns (UserInfoResp)
+
+	@handler getUserName
+	post /user/getUserName (GetUserNameReq) returns (GetUserNameResp)
 }
 

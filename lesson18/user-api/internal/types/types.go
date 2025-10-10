@@ -3,6 +3,15 @@
 
 package types
 
+type GetUserNameReq struct {
+	UserId int64 `json:"userId"`
+}
+
+type GetUserNameResp struct {
+	UserId int64  `json:"userId"`
+	Name   string `json:"name"`
+}
+
 type UserInfoReq struct {
 	UserId int64 `json:"userId"`
 }

@@ -1,0 +1,23 @@
+global:
+  scrape_interval: 15s  # 全局采集间隔
+  evaluation_interval: 15s
+scrape_configs:
+  # 采集Prometheus自身指标
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['prometheus:9090']  # 容器内访问地址
+
+  # 采集node_exporter指标
+  - job_name: 'node_exporter'
+    static_configs:
+      - targets: ['node_exporter:9100']  # 容器内访问地址（通过服务名）
+  - job_name: 'user-info-api'
+    static_configs:
+      - targets: ['host.docker.internal:4008']
+        labels:
+          service: 'user-info'
+  - job_name: 'user-info-rpc'
+    static_configs:
+      - targets: ['host.docker.internal:4009']
+        labels:
+          service: 'user-info'

@@ -1,0 +1,60 @@
+version: '3'
+
+services:
+  #prometheus监控 — Prometheus for monitoring
+  prometheus:
+    image: prom/prometheus:v2.28.1
+    container_name: prometheus
+    environment:
+      # 时区上海 - Time zone Shanghai (Change if needed)
+      TZ: Asia/Shanghai
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./data/prometheus/data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+    restart: always
+    user: root
+    ports:
+      - 9090:9090
+    networks:
+      - my_net
+
+  # node_exporter：采集服务器硬件指标
+  node_exporter:
+    image: prom/node-exporter:v1.6.1
+    container_name: node_exporter
+    restart: always
+    ports:
+      - "9100:9100"  # node_exporter 指标暴露端口
+    volumes:
+      - ./data/node_exporter/proc:/host/proc:ro  # 只读挂载主机proc目录（获取CPU/内存等信息）
+      - ./data/node_exporter/sys:/host/sys:ro    # 只读挂载主机sys目录（获取系统信息）
+      - ./data/node_exporter/:/rootfs:ro         # 只读挂载主机根目录（获取磁盘信息）
+    command:
+      - '--path.procfs=/host/proc'
+      - '--path.sysfs=/host/sys'
+      - '--collector.filesystem.ignored-mount-points=^/(sys|proc|dev|host|etc)($$|/)'
+    networks:
+      - my_net
+
+  #查看prometheus监控数据 - Grafana to view Prometheus monitoring data
+  grafana:
+    image: grafana/grafana:8.0.6
+    container_name: grafana
+    hostname: grafana
+    user: root
+    environment:
+      # 时区上海 - Time zone Shanghai (Change if needed)
+      TZ: Asia/Shanghai
+    restart: always
+    volumes:
+        - ./data/grafana/data:/var/lib/grafana
+    ports:
+        - "3001:3000"
+    networks:
+        - my_net
+networks:
+  my_net:
+    driver: bridge
